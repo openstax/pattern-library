@@ -1,21 +1,21 @@
-name: build
-on:
-  pull_request:
-  push:
-    branches: [master]
-
-permissions:
-  contents: read
-
+---
 jobs:
   pattern-library:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-18.04
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      -
+        name: "Checkout release tag"
+        uses: actions/checkout@v2
+      -
+        name: "Setup NVM"
+        uses: dcodeIO/setup-node-nvm@master
         with:
-          node-version-file: .node-version
-      - name: Setup environment
+          node-version: v12.22.0
+      -
+        name: "Setup environment"
         run: ./script/setup
-      - name: Build pattern-library
+      -
+        name: "Build pattern-library"
         run: ./script/build
+name: build
+on: push

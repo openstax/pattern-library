@@ -26,25 +26,25 @@ The files of interest in using the library are
 
 ## Installing
 
-The npm package is published to GitHub Packages as `@openstax/pattern-library`. Add this to your
-project's `.npmrc`, with a token that can read packages:
+From the GitHub Packages registry, with `@openstax:registry=https://npm.pkg.github.com` in `.npmrc`:
 
+```json
+"dependencies": {
+  "@openstax/pattern-library": "^1.6.0"
+}
 ```
-@openstax:registry=https://npm.pkg.github.com
-```
 
-Then `npm install @openstax/pattern-library` and import from
-`@openstax/pattern-library/core/pattern-library/...`.
-
-Installing straight from git (`openstax/pattern-library#<tag>`) still works.
+Or from a git tag, which needs no registry setup: `"pattern-library": "openstax/pattern-library#semver:^1.6.0"`.
 
 ## Releasing
 
-1. Bump the version in both `package.json` and `pattern-library.gemspec`, and merge to `master`.
-2. Create a GitHub Release from `master` whose tag is the version, with no `v` prefix (for example `1.6.0`).
-3. Publishing the release runs `.github/workflows/publish.yml`, which checks that the tag, `package.json`
-   and the gemspec agree, then publishes to GitHub Packages. A version with a `-` suffix
-   (for example `1.7.0-pre.1`) is published with the `next` dist-tag. A version can only be published once.
+There is no automated release. Versions are cut by hand.
+
+1. Bump `version` in both `package.json` and `pattern-library.gemspec`, and merge to `master`.
+2. From an up to date `master`, run `npm publish`. Publishing needs a GitHub token with `write:packages`
+   in `~/.npmrc` for `https://npm.pkg.github.com`. A version can only be published once.
+3. Create a GitHub Release from `master` tagged with the version, no `v` prefix (for example `1.6.0`),
+   so git installs can resolve it.
 
 [travis-image]: https://img.shields.io/travis/openstax/pattern-library.svg
 [travis-url]: https://travis-ci.org/openstax/pattern-library
