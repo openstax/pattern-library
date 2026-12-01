@@ -24,6 +24,28 @@ The files of interest in using the library are
  The documentation with kss examples is [here](https://packages.cnx.org/pattern-library/latest/)
 
 
+## Installing
+
+From the GitHub Packages registry, with `@openstax:registry=https://npm.pkg.github.com` in `.npmrc`:
+
+```json
+"dependencies": {
+  "@openstax/pattern-library": "^1.6.0"
+}
+```
+
+Or from a git tag, which needs no registry setup: `"pattern-library": "openstax/pattern-library#semver:^1.6.0"`.
+
+## Releasing
+
+There is no automated release. Versions are cut by hand.
+
+1. Bump `version` in both `package.json` and `pattern-library.gemspec`, and merge to `master`.
+2. From an up to date `master`, run `npm publish`. Publishing needs a GitHub token with `write:packages`
+   in `~/.npmrc` for `https://npm.pkg.github.com`. A version can only be published once.
+3. Create a GitHub Release from `master` tagged with the version, no `v` prefix (for example `1.6.0`),
+   so git installs can resolve it.
+
 [travis-image]: https://img.shields.io/travis/openstax/pattern-library.svg
 [travis-url]: https://travis-ci.org/openstax/pattern-library
 [dependency-image]: https://img.shields.io/david/openstax/pattern-library.svg
