@@ -1,0 +1,50 @@
+name: publish
+
+# Publishes @openstax/pattern-library to GitHub Packages when a GitHub Release
+# is published. The release tag is the version with no `v` prefix (`1.6.0`).
+# The package is plain SCSS, so there is nothing to install or build first.
+# Publishing uses the repo's own GITHUB_TOKEN; no other credential is needed.
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  publish:
+    name: publish
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+
+      # the tag, package.json and the gemspec must agree, or the npm package
+      # and the gem would claim the same version for different code
+      - name: check the version
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          npm_version="$(node -p 'require("./package.json").version')"
+          gem_version="$(sed -n 's/^ *spec.version *= *"\(.*\)"/\1/p' pattern-library.gemspec)"
+          echo "tag=$TAG package.json=$npm_version gemspec=$gem_version"
+          [ "$TAG" = "$npm_version" ] && [ "$TAG" = "$gem_version" ]
+
+      - run: echo '//npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}' >> ~/.npmrc
+
+      # a pre-release version (one with a `-` suffix, like `1.7.0-pre.1`) gets
+      # the `next` dist-tag so a plain install still resolves to the latest release
+      - name: publish
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          case "$TAG" in
+            *-*) npm publish --tag next ;;
+            *) npm publish ;;
+          esac

@@ -1,5 +1,5 @@
 {
-  "name": "pattern-library",
+  "name": "@openstax/pattern-library",
   "version": "1.6.0",
   "_version_comment": "When new version, must also update `pattern-library.gemspec`.",
   "description": "SASS files implementing OpenStax pattern library conventions",
@@ -9,6 +9,13 @@
     "type": "git",
     "url": "https://github.com/openstax/pattern-library"
   },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "files": [
+    "core",
+    "index.js"
+  ],
   "keywords": [
     "sass",
     "openstax"
